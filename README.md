@@ -39,7 +39,7 @@ Koyu temalı, "network operasyon merkezi" estetiğinde bir arayüz: sol tarafta 
 
 ## 👤 Yazar
 
-[Adın Soyadın] — YBS Mezunu. IT Destek pozisyonlarına başvuru sürecinde, hem teknik problem çözme hem de kullanıcı deneyimi tasarımı becerilerini göstermek amacıyla geliştirildi.
+Merve Demir IT Destek pozisyonlarına başvuru sürecinde, hem teknik problem çözme hem de kullanıcı deneyimi tasarımı becerilerini göstermek amacıyla geliştirildi.
 
 ## 📄 Lisans
 
