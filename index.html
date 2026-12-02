@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskLine — IT Destek Asistanı</title>
+<style>
+  :root{
+    --bg:#0E1420; --panel:#141C2B; --panel-2:#1A2436;
+    --line:#263348; --text:#E7EDF5; --muted:#7E8CA3;
+    --teal:#48D6C6; --amber:#E8B14C; --red:#E8614C;
+    --mono:'SF Mono',Consolas,'Courier New',monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);height:100vh;display:flex;}
+  .sidebar{width:280px;background:var(--panel);border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;flex-shrink:0;}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);}
+  .brand h1{font-size:16px;margin:0;letter-spacing:.2px;}
+  .brand span{font-family:var(--mono);font-size:11px;color:var(--muted);}
+  .section-label{font-size:12px;color:var(--muted);margin:18px 0 8px;}
+  .quick-btn{display:block;width:100%;text-align:left;background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+    padding:10px 12px;border-radius:6px;margin-bottom:8px;font-size:13px;cursor:pointer;transition:border-color .15s;}
+  .quick-btn:hover{border-color:var(--teal);}
+  .stats{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;font-family:var(--mono);font-size:12px;color:var(--muted);}
+  .stats div{display:flex;justify-content:space-between;margin-bottom:6px;}
+  .stats b{color:var(--text);}
+
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;}
+  .topbar{padding:16px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;}
+  .topbar h2{font-size:15px;margin:0;font-weight:600;}
+  .topbar .ticket{font-family:var(--mono);font-size:12px;color:var(--muted);}
+  .status-light{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+  .status-light i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;}
+
+  .chat{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px;}
+  .msg{max-width:72%;padding:12px 16px;border-radius:10px;line-height:1.5;font-size:14px;}
+  .msg.bot{align-self:flex-start;background:var(--panel-2);border:1px solid var(--line);border-top-left-radius:2px;}
+  .msg.user{align-self:flex-end;background:#1E3A3C;border:1px solid #2A5250;border-top-right-radius:2px;}
+  .msg .tag{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:6px;}
+  .confidence{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);}
+  .confidence i{width:6px;height:6px;border-radius:50%;}
+  .steps{margin:8px 0 0;padding-left:18px;}
+  .steps li{margin-bottom:4px;}
+
+  .typing{align-self:flex-start;display:flex;gap:4px;padding:14px 16px;}
+  .typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite;}
+  .typing span:nth-child(2){animation-delay:.2s;} .typing span:nth-child(3){animation-delay:.4s;}
+  @keyframes blink{0%,80%,100%{opacity:.3;}40%{opacity:1;}}
+
+  .inputbar{padding:16px 24px;border-top:1px solid var(--line);display:flex;gap:10px;}
+  .inputbar input{flex:1;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+    color:var(--text);font-size:14px;outline:none;}
+  .inputbar input:focus{border-color:var(--teal);}
+  .inputbar button{background:var(--teal);border:none;color:#06211E;font-weight:600;padding:0 20px;border-radius:8px;cursor:pointer;font-size:14px;}
+  .inputbar button:hover{opacity:.9;}
+  ::-webkit-scrollbar{width:8px;} ::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>DeskLine</h1>
+      <span>IT destek asistanı v1.0</span>
+    </div>
+  </div>
+
+  <div class="section-label">Sık karşılaşılan sorunlar</div>
+  <button class="quick-btn" onclick="quickAsk('Yazıcı çıktı vermiyor')">Yazıcı çıktı vermiyor</button>
+  <button class="quick-btn" onclick="quickAsk('Wifi bağlantısı kopuyor')">Wifi bağlantısı kopuyor</button>
+  <button class="quick-btn" onclick="quickAsk('Bilgisayarım çok yavaş')">Bilgisayarım çok yavaş</button>
+  <button class="quick-btn" onclick="quickAsk('Şifremi unuttum')">Şifremi unuttum</button>
+  <button class="quick-btn" onclick="quickAsk('Mavi ekran hatası alıyorum')">Mavi ekran hatası</button>
+  <button class="quick-btn" onclick="quickAsk('VPN bağlanmıyor')">VPN bağlanmıyor</button>
+
+  <div class="stats">
+    <div><span>Bilgi tabanı</span><b id="kbCount">—</b></div>
+    <div><span>Çözüm oranı</span><b>%92</b></div>
+    <div><span>Oturum ticket no</span><b id="ticketId">—</b></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <h2>Canlı Destek Oturumu</h2>
+    <div class="status-light"><i></i>Asistan çevrimiçi</div>
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="inputbar">
+    <input id="userInput" type="text" placeholder="Sorununuzu kısaca yazın… (örn: yazıcı çalışmıyor)" onkeydown="if(event.key==='Enter')sendMessage()">
+    <button onclick="sendMessage()">Gönder</button>
+  </div>
+</div>
+
+<script>
+// ---------------------------------------------------------
+// Bilgi tabanı: her kayıt anahtar kelimeler + tanı + çözüm adımları içerir.
+// Basit bir "keyword scoring" ile en uygun eşleşme seçilir.
+// Gerçek projede bu kısım bir JSON/DB'ye taşınıp genişletilebilir,
+// ya da bir LLM API'siyle değiştirilebilir.
+// ---------------------------------------------------------
+const knowledgeBase = [
+  { id:"PRN-01", keywords:["yazıcı","print","çıktı","baskı"],
+    diagnosis:"Yazıcı bağlantı veya kuyruk sorunu",
+    steps:["Yazıcının açık ve kabloların takılı olduğunu kontrol edin","Ayarlar > Yazıcılar bölümünden yazdırma kuyruğunu temizleyin","Yazıcı sürücüsünü kaldırıp yeniden yükleyin","Sorun devam ederse farklı bir USB portu/kablo deneyin"] },
+  { id:"NET-01", keywords:["wifi","internet","bağlantı","ağ","kopuyor","yavaş internet"],
+    diagnosis:"Ağ bağlantısında kesinti",
+    steps:["Modemi/router'ı yeniden başlatın (30 sn bekleyin)","Ağ adaptörünü devre dışı bırakıp tekrar etkinleştirin","`ipconfig /release` ve `ipconfig /renew` komutlarını çalıştırın","DNS'i 8.8.8.8 olarak değiştirmeyi deneyin"] },
+  { id:"PERF-01", keywords:["yavaş","donuyor","kasıyor","performans","takılıyor"],
+    diagnosis:"Sistem kaynak kullanımı yüksek",
+    steps:["Görev Yöneticisi'nden yüksek CPU/RAM kullanan uygulamaları kapatın","Başlangıçta otomatik açılan programları devre dışı bırakın","Disk alanının en az %15 boş olduğundan emin olun","Sistemi yeniden başlatın ve güncellemeleri kontrol edin"] },
+  { id:"AUTH-01", keywords:["şifre","parola","giriş","unuttum","kilitlendi"],
+    diagnosis:"Hesap erişim sorunu",
+    steps:["Self-servis şifre sıfırlama portalını kullanın","Hesabınız kilitliyse 15 dakika bekleyip tekrar deneyin","Caps Lock tuşunun açık olup olmadığını kontrol edin","Sorun sürerse IT destek ile ticket açın (kimlik doğrulama gerekir)"] },
+  { id:"SYS-01", keywords:["mavi ekran","bsod","crash","yeniden başlıyor","çöküyor"],
+    diagnosis:"Kritik sistem hatası (BSOD)",
+    steps:["Ekranda görünen hata kodunu not alın (örn: MEMORY_MANAGEMENT)","Son yüklenen sürücü/yazılımı kaldırmayı deneyin","Windows Update ile sürücüleri güncelleyin","Devam ederse bellek testi (`mdsched.exe`) çalıştırın"] },
+  { id:"NET-02", keywords:["vpn","uzaktan bağlantı","remote"],
+    diagnosis:"VPN bağlantı hatası",
+    steps:["VPN istemcisini tamamen kapatıp yeniden açın","Kullanıcı adı/şifrenizin güncel olduğundan emin olun","Yerel internet bağlantınızı farklı bir ağda test edin","VPN sunucu adresinin doğru girildiğini kontrol edin"] },
+  { id:"MAIL-01", keywords:["mail","e-posta","outlook","gönderilmiyor","gelmiyor"],
+    diagnosis:"E-posta senkronizasyon sorunu",
+    steps:["Outlook'u kapatıp yeniden açın","Hesap ayarlarından sunucu bağlantısını test edin (Send/Receive)","Posta kutusu boyutunun limiti aşmadığından emin olun","Önbelleği temizlemek için Outlook'u güvenli modda başlatın (`outlook /safe`)"] },
+];
+
+let ticketCounter = 10420 + Math.floor(Math.random()*80);
+document.getElementById('ticketId').textContent = '#' + ticketCounter;
+document.getElementById('kbCount').textContent = knowledgeBase.length + ' senaryo';
+
+const chat = document.getElementById('chat');
+
+function addMessage(text, who, extraHtml=''){
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  const tag = who === 'bot' ? 'DESKLINE AI' : 'SİZ';
+  div.innerHTML = `<span class="tag">${tag} · ${new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</span>${text}${extraHtml}`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function showTyping(){
+  const div = document.createElement('div');
+  div.className = 'typing'; div.id = 'typingIndicator';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+function hideTyping(){
+  const t = document.getElementById('typingIndicator');
+  if(t) t.remove();
+}
+
+// Basit keyword-scoring eşleştirme: her anahtar kelime eşleşmesi +1 puan.
+function diagnose(input){
+  const lower = input.toLowerCase();
+  let best = null, bestScore = 0;
+  for(const entry of knowledgeBase){
+    let score = 0;
+    for(const kw of entry.keywords){
+      if(lower.includes(kw)) score++;
+    }
+    if(score > bestScore){ bestScore = score; best = entry; }
+  }
+  return { entry: best, confidence: best ? Math.min(95, 55 + bestScore*15) : 0 };
+}
+
+function respond(userText){
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    const { entry, confidence } = diagnose(userText);
+
+    if(!entry){
+      addMessage(
+        `Bu tanımla eşleşen bir senaryo bulamadım. Lütfen sorunu biraz daha detaylandırın (örn: "yazıcı", "internet", "şifre" gibi anahtar kelimeler kullanın) ya da doğrudan bir ticket açın.`,
+        'bot'
+      );
+      return;
+    }
+
+    const stepsHtml = '<ol class="steps">' + entry.steps.map(s => `<li>${s}</li>`).join('') + '</ol>';
+    const confColor = confidence > 80 ? 'var(--teal)' : confidence > 60 ? 'var(--amber)' : 'var(--red)';
+    const confHtml = `<div class="confidence"><i style="background:${confColor}"></i>Tanı güveni: %${confidence} · Referans: ${entry.id}</div>`;
+
+    addMessage(`<b>Olası tanı:</b> ${entry.diagnosis}<br>Önerilen adımlar:${stepsHtml}`, 'bot', confHtml);
+  }, 700 + Math.random()*500);
+}
+
+function sendMessage(){
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if(!text) return;
+  addMessage(text, 'user');
+  input.value = '';
+  respond(text);
+}
+
+function quickAsk(text){
+  addMessage(text, 'user');
+  respond(text);
+}
+
+// Karşılama mesajı
+addMessage(
+  `Merhaba 👋 Ben DeskLine, dahili IT destek asistanınızım. Yaşadığınız sorunu birkaç kelimeyle anlatın, size olası çözüm adımlarını sunayım.<br><span style="color:var(--muted);font-size:12px">Örnek: "yazıcı çalışmıyor" veya "internet yavaş"</span>`,
+  'bot'
+);
+</script>
+</body>
+</html>
